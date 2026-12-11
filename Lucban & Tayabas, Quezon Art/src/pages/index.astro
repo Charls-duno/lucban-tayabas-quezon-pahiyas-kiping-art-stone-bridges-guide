@@ -9,8 +9,9 @@ import Layout from '../layouts/Layout.astro';
 			<span>quezon / 14°</span>
 		</a>
 		<nav aria-label="main navigation">
-			<a href="#landmarks">landmarks</a>
-			<a href="#festivals">festivals</a>
+			<a class="nav-home" href="/" aria-current="page">home</a>
+			<a href="/landmarks/">landmarks</a>
+			<a href="/festivals/">festivals</a>
 			<a class="nav-cta" href="/contact">visit <span>↗</span></a>
 		</nav>
 	</header>
@@ -25,8 +26,8 @@ import Layout from '../layouts/Layout.astro';
 					and bridges carry centuries of stories.
 				</p>
 				<div class="hero-actions">
-					<a class="primary" href="#landmarks">explore the places <span>↓</span></a>
-					<a class="text-link" href="#festivals">see festival calendar <span>→</span></a>
+					<a class="primary" href="/landmarks/">explore the places <span>↗</span></a>
+					<a class="text-link" href="/festivals/">see the festivals <span>→</span></a>
 				</div>
 			</div>
 
@@ -44,6 +45,31 @@ import Layout from '../layouts/Layout.astro';
 			<div>
 				<span>pahiyas</span><i>✦</i><span>stone bridges</span><i>✦</i>
 				<span>kamay ni hesus</span><i>✦</i><span>mayohan</span>
+			</div>
+		</section>
+
+		<section class="discover" aria-labelledby="discover-title">
+			<header class="discover-heading">
+				<p class="section-number">start your field guide</p>
+				<h2 id="discover-title">where would you<br /><em>like to begin?</em></h2>
+			</header>
+			<div class="discover-grid">
+				<a class="discover-card discover-landmarks" href="/landmarks/">
+					<img src="/images/malagonlong-bridge.jpg" alt="" />
+					<span class="discover-card-copy">
+						<span class="discover-label">three places / two towns</span>
+						<strong>landmarks</strong>
+						<span class="discover-link">explore the landmarks <span aria-hidden="true">↗</span></span>
+					</span>
+				</a>
+				<a class="discover-card discover-festivals" href="/festivals/">
+					<img src="/images/pahiyas-festival.jpg" alt="" />
+					<span class="discover-card-copy">
+						<span class="discover-label">two festivals / one harvest</span>
+						<strong>festivals</strong>
+						<span class="discover-link">meet the celebrations <span aria-hidden="true">↗</span></span>
+					</span>
+				</a>
 			</div>
 		</section>
 
@@ -366,8 +392,9 @@ import Layout from '../layouts/Layout.astro';
 	.brand-mark span:nth-child(1) { height:9px; transform:rotate(-25deg); }
 	.brand-mark span:nth-child(2) { height:14px; }
 	.brand-mark span:nth-child(3) { height:9px; transform:rotate(25deg); }
-	nav { display:flex; align-items:center; gap:34px; }
+	nav { display:flex; align-items:center; gap:24px; }
 	nav a { font-size:12px; font-weight:700; text-decoration:none; }
+	nav a[aria-current='page'] { text-decoration:underline; text-decoration-color:var(--magenta); text-underline-offset:6px; }
 	.nav-cta { border:1px solid var(--earth); border-radius:999px; padding:12px 15px; }
 	.nav-cta span { margin-left:12px; }
 
@@ -392,6 +419,21 @@ import Layout from '../layouts/Layout.astro';
 	.ticker { border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; }
 	.ticker div { width:min(1180px,calc(100% - 48px)); height:76px; margin-inline:auto; display:flex; align-items:center; justify-content:space-between; font-family:'DM Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.12em; }
 	.ticker i { color:var(--magenta); font-style:normal; }
+
+	.discover { width:min(1180px,calc(100% - 48px)); margin-inline:auto; padding:98px 0 106px; }
+	.discover-heading { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:38px; }
+	.discover-heading .section-number { margin:0 0 14px; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.08em; }
+	.discover-heading h2 { font-size:clamp(44px,5vw,68px); line-height:.94; }
+	.discover-heading h2 em { color:var(--magenta); }
+	.discover-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+	.discover-card { position:relative; min-height:330px; display:flex; align-items:flex-end; overflow:hidden; background:var(--earth); color:var(--rice); text-decoration:none; isolation:isolate; }
+	.discover-card::after { position:absolute; inset:0; z-index:0; background:linear-gradient(180deg,rgba(24,24,21,.04) 20%,rgba(24,24,21,.72) 100%); content:''; }
+	.discover-card img { position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; transition:transform 300ms ease; }
+	.discover-card:hover img { transform:scale(1.035); }
+	.discover-card-copy { position:relative; z-index:1; display:flex; width:100%; flex-direction:column; align-items:flex-start; padding:28px; }
+	.discover-label { margin-bottom:10px; font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.08em; text-transform:uppercase; }
+	.discover-card-copy strong { font-family:'Playfair Display',serif; font-size:clamp(40px,5vw,62px); font-weight:600; line-height:1; }
+	.discover-link { display:flex; width:100%; justify-content:space-between; margin-top:20px; padding-top:14px; border-top:1px solid rgba(243,239,228,.45); font-size:11px; font-weight:700; }
 
 	.section { width:min(1180px,calc(100% - 48px)); margin-inline:auto; padding:120px 0; }
 	.section-head { display:grid; grid-template-columns:35% 65%; align-items:end; margin-bottom:58px; }
@@ -540,7 +582,11 @@ import Layout from '../layouts/Layout.astro';
 	@media (max-width:640px) {
 		.nav-shell,.hero,.ticker div,.section,footer { width:min(100% - 32px,1180px); }
 		.nav-shell { height:72px; }
-		nav a:not(.nav-cta) { display:none; }
+		nav { gap:8px; }
+		nav a { font-size:9px; }
+		nav .nav-home { display:none; }
+		.nav-cta { padding:8px 9px; }
+		.nav-cta span { margin-left:4px; }
 		.hero { min-height:700px; background-position:58% center; }
 		.hero-copy { padding:86px 0 130px; }
 		h1 { font-size:58px; }
@@ -550,6 +596,11 @@ import Layout from '../layouts/Layout.astro';
 		.hero-credit { left:16px; right:auto; bottom:18px; max-width:calc(100% - 32px); font-size:7px; }
 		.ticker div { height:62px; gap:24px; justify-content:flex-start; white-space:nowrap; }
 		.ticker span:nth-of-type(n+3),.ticker i:nth-of-type(n+3) { display:none; }
+		.discover { width:min(100% - 32px,1180px); padding:72px 0 78px; }
+		.discover-heading { align-items:flex-start; flex-direction:column; gap:16px; margin-bottom:26px; }
+		.discover-grid { grid-template-columns:1fr; gap:12px; }
+		.discover-card { min-height:260px; }
+		.discover-card-copy { padding:22px; }
 		.section { padding:82px 0; }
 		.section-head { grid-template-columns:1fr; gap:28px; }
 		h2 { font-size:52px; }

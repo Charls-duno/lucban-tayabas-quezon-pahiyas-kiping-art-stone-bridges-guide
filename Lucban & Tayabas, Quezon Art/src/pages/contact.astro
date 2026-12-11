@@ -12,8 +12,9 @@ import Layout from '../layouts/Layout.astro';
 			<span>quezon / 14°</span>
 		</a>
 		<nav aria-label="main navigation">
-			<a href="/#landmarks">landmarks</a>
-			<a href="/#festivals">festivals</a>
+			<a class="nav-home" href="/">home</a>
+			<a href="/landmarks/">landmarks</a>
+			<a href="/festivals/">festivals</a>
 			<a class="nav-cta" href="/contact" aria-current="page">visit <span>↗</span></a>
 		</nav>
 	</header>
@@ -414,7 +415,10 @@ import Layout from '../layouts/Layout.astro';
 
 		.nav-shell { height: 72px; }
 		nav { gap: 12px; }
-		nav a:not(.nav-cta) { display: none; }
+		nav a { font-size: 10px; }
+		nav .nav-home { display: none; }
+		.nav-cta { padding: 8px 10px; }
+		.nav-cta span { margin-left: 5px; }
 
 		.contact-hero {
 			grid-template-columns: 1fr;

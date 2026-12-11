@@ -1,0 +1,99 @@
+---
+import DestinationDirectory from '../components/DestinationDirectory.astro';
+
+const destinations = [
+	{
+		id: 'bridge',
+		number: '01',
+		name: 'malagonlong stone bridge',
+		town: 'tayabas',
+		category: 'stonework',
+		image: '/images/malagonlong-bridge.jpg',
+		imageAlt: 'Malagonlong stone bridge crossing the Dumacaa River in Tayabas',
+		credit: {
+			href: 'https://commons.wikimedia.org/wiki/File:Malagonlong_Bridge,Tayabas,_Quezon.jpg',
+			label: 'photo: shubert ciencia · cc by 2.0',
+		},
+		historyTitle: 'a bridge built by a town',
+		lead: 'Malagonlong Bridge spans the Dumacaa River on the old Tayabas–Mauban road.',
+		paragraphs: [
+			'Built from stone during the Spanish colonial period, work began around 1841 under Franciscan friar Fray Antonio Mateos and the bridge was inaugurated in 1850. Historical accounts describe its construction as forced labor by local residents. Its five arches carried the old route until a parallel concrete crossing opened in 2004.',
+			'Recognized as a National Cultural Treasure in 2011, it remains a remarkable piece of local engineering and a reminder of the people whose labor built the road network of Tayabas.',
+		],
+		facts: [
+			{ label: 'built', value: '1841—1850' },
+			{ label: 'structure', value: 'five stone arches' },
+			{ label: 'recognition', value: 'national cultural treasure · 2011' },
+		],
+		sources: [
+			{ href: 'https://newsinfo.inquirer.net/883798/saving-links-to-the-past', label: 'philippine daily inquirer · saving links to the past' },
+			{ href: 'https://en.wikipedia.org/wiki/Malagonlong_Bridge', label: 'malagonlong bridge · history and references' },
+		],
+	},
+	{
+		id: 'church',
+		number: '02',
+		name: 'san luis obispo parish church',
+		town: 'lucban',
+		category: 'living heritage',
+		image: '/images/san-luis-obispo.jpg',
+		imageAlt: 'San Luis Obispo Parish Church in Lucban, Quezon',
+		credit: {
+			href: 'https://commons.wikimedia.org/wiki/File:Edificio_de_San_Luis_Obispo,_Lucban,_Quezon,_Jul_2024.jpg',
+			label: 'photo: ralff nestor nacor · cc by-sa 4.0',
+		},
+		historyTitle: 'centuries in the making',
+		lead: 'The parish of San Luis Obispo is one of Lucban’s oldest landmarks—and the church standing today is not its first.',
+		paragraphs: [
+			'The parish was established in 1595, with an early wooden church dedicated to Saint Louis of Toulouse. After successive buildings and a major fire in 1733, work began on the present church; it was completed in 1738.',
+			'The Baroque church was damaged during the 1945 liberation of Lucban and later rebuilt. Its long history is visible in the layered façade and bell tower, while restoration work continues to protect the building for the community.',
+		],
+		facts: [
+			{ label: 'parish founded', value: '1595' },
+			{ label: 'present church', value: 'completed 1738' },
+			{ label: 'style', value: 'Baroque' },
+		],
+		sources: [
+			{ href: 'https://en.wikipedia.org/wiki/Lucban_Church', label: 'lucban church · history and cited records' },
+		],
+	},
+	{
+		id: 'shrine',
+		number: '03',
+		name: 'kamay ni hesus shrine',
+		town: 'lucban',
+		category: 'pilgrimage',
+		image: '/images/kamay-ni-hesus.jpg',
+		imageAlt: 'The hillside shrine and statue at Kamay ni Hesus in Lucban',
+		credit: {
+			href: 'https://commons.wikimedia.org/wiki/File:Kamay_ni_Hesus_hill.JPG',
+			label: 'photo: irvin parco sto. tomas · cc by-sa 4.0',
+		},
+		historyTitle: 'a modern path of faith',
+		lead: 'Kamay ni Hesus is a Catholic pilgrimage and healing shrine in Barangay Tinamnan, distinct from Lucban’s centuries-old church.',
+		paragraphs: [
+			'Construction of the shrine complex began in February 2002 and was completed in 2004. The hillside path presents scenes from the Stations of the Cross and leads visitors toward the large statue of the Risen Christ.',
+			'Rather than a colonial monument, it is a contemporary place of devotion—shaped by prayer, pilgrimage, and the steady stream of visitors who make the climb.',
+		],
+		facts: [
+			{ label: 'construction began', value: '2002' },
+			{ label: 'completed', value: '2004' },
+			{ label: 'known for', value: 'hillside Stations of the Cross' },
+		],
+		sources: [
+			{ href: 'https://en.wikipedia.org/wiki/Kamay_ni_Hesus_Healing_Church', label: 'kamay ni hesus · history and references' },
+			{ href: 'https://lifestyle.inquirer.net/215321/healing-masses-and-a-restored-mural-at-kamay-ni-hesus-shrine-in-lucban', label: 'philippine daily inquirer · shrine feature' },
+		],
+	},
+];
+---
+
+<DestinationDirectory
+	title="landmarks — lucban & tayabas, quezon"
+	description="Explore three landmarks in Lucban and Tayabas, with histories, visitor details, and further reading."
+	category="landmarks"
+	heading="places with"
+	highlight="proportions."
+	intro="Three landmarks, two towns, and stories built into the landscape—from a 19th-century stone bridge to a hillside pilgrimage shrine."
+	destinations={destinations}
+/>

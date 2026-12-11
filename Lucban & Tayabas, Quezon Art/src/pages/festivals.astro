@@ -1,0 +1,72 @@
+---
+import DestinationDirectory from '../components/DestinationDirectory.astro';
+
+const destinations = [
+	{
+		id: 'pahiyas',
+		number: '01',
+		name: 'pahiyas festival',
+		town: 'lucban',
+		category: 'harvest thanksgiving',
+		image: '/images/pahiyas-festival.jpg',
+		imageAlt: 'Colorful kiping and harvest decorations on homes during Pahiyas in Lucban',
+		credit: {
+			href: 'https://commons.wikimedia.org/wiki/File:Pahiyas_Festival,_Lucban,_Quezon,_Jul_2024.jpg',
+			label: 'photo: ralff nestor nacor · cc by-sa 4.0',
+		},
+		historyTitle: 'a town dressed in harvest',
+		lead: 'Every May 15, Lucban honors San Isidro Labrador, the patron saint of farmers, with a celebration of faith and harvest.',
+		paragraphs: [
+			'The feast grew from a local religious fiesta into the public festival known today. In 1973, the municipal government took over organizing the wider festivities, while the church continued the Mass, novena, and procession.',
+			'Homes along the procession route are dressed with produce and kiping—bright, edible rice wafers shaped into ornaments. The house-decorating contest turns the town into a vivid harvest gallery and a shared offering of thanks.',
+		],
+		facts: [
+			{ label: 'feast day', value: 'may 15' },
+			{ label: 'festival era', value: 'municipal festival · 1973' },
+			{ label: 'signature', value: 'kiping + decorated homes' },
+		],
+		sources: [
+			{ href: 'https://kyotoreview.org/yav/from-fiesta-to-festival-tourism-and-cultural-politics-in-the-philippines/', label: 'kyoto review · from fiesta to festival' },
+			{ href: 'https://festival.si.edu/past-program/1998/pahiyas-a-philippine-harvest', label: 'smithsonian folklife festival · pahiyas: a philippine harvest' },
+		],
+	},
+	{
+		id: 'mayohan',
+		number: '02',
+		name: 'mayohan festival',
+		town: 'tayabas',
+		category: 'harvest + devotion',
+		image: '/images/mayohan-facebook.jpg',
+		imageAlt: 'Mayohan Festival celebration in Tayabas, Quezon',
+		credit: {
+			href: 'https://www.facebook.com/KapampanganTraveller/posts/mayohan-sa-tayabas-famed-for-the-agawan-ng-suman-theme-it-is-one-of-the-may-15-m/1269801578480199/',
+			label: 'photo: kapampangan traveller',
+		},
+		historyTitle: 'a harvest shared in the streets',
+		lead: 'Mayohan is Tayabas’s May festival celebrating San Isidro Labrador and the city’s farming heritage.',
+		paragraphs: [
+			'The organized city festival began in 1989 through an initiative by playwright Orlando Nadres and then-mayor Faustino Alandy Silang. Its main feast falls on May 15, honoring San Isidro, patron saint of farmers.',
+			'During Hagisan ng Suman, residents toss suman and agricultural produce to the crowd after the saint’s image passes in procession—a public sharing of the harvest and its blessings. Decorated baliskog welcome arches are another much-loved part of the celebration.',
+		],
+		facts: [
+			{ label: 'festival began', value: '1989' },
+			{ label: 'feast day', value: 'may 15' },
+			{ label: 'signature', value: 'hagisan ng suman' },
+		],
+		sources: [
+			{ href: 'https://www.festivalscape.com/philippines/quezon/mayohan-festival/', label: 'festivalscape · mayohan festival history' },
+			{ href: 'https://www.philstar.com/lifestyle/arts-and-culture/2023/05/16/2266734/watch-soles-suman-bills-hagisan-suman-mayohan-sa-tayabas-2023', label: 'philstar · hagisan ng suman in tayabas' },
+		],
+	},
+];
+---
+
+<DestinationDirectory
+	title="festivals — lucban & tayabas, quezon"
+	description="Discover the Pahiyas and Mayohan festivals, their local histories, harvest traditions, and visitor details."
+	category="festivals"
+	heading="two seasons,"
+	highlight="one celebration."
+	intro="Meet the harvest traditions of Lucban and Tayabas: Pahiyas’s decorated homes and Mayohan’s shared suman and street celebrations."
+	destinations={destinations}
+/>
