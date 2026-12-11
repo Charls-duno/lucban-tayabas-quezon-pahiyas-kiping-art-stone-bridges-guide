@@ -198,6 +198,34 @@ import Layout from '../layouts/Layout.astro';
 			</div>
 		</section>
 
+		<section class="section etiquette" id="etiquette" aria-labelledby="etiquette-title">
+			<header class="section-head">
+				<p class="section-number">03 / visitor etiquette</p>
+				<div class="etiquette-heading">
+					<h2 id="etiquette-title">be a welcome<br /><em>guest.</em></h2>
+					<p>These are community celebrations and sacred traditions. A little care helps keep them joyful for everyone.</p>
+				</div>
+			</header>
+			<div class="etiquette-grid">
+				<article class="etiquette-card">
+					<span class="etiquette-number">01</span>
+					<div><h3>give processions room</h3><p>Keep routes and entrances clear, follow local marshals, and avoid pushing during crowded moments like Hagisan ng Suman.</p></div>
+				</article>
+				<article class="etiquette-card">
+					<span class="etiquette-number">02</span>
+					<div><h3>respect homes and displays</h3><p>Pahiyas decorations are displayed on private homes. Enjoy them from public areas; ask before entering, and never touch or take kiping or produce.</p></div>
+				</article>
+				<article class="etiquette-card">
+					<span class="etiquette-number">03</span>
+					<div><h3>photograph with care</h3><p>Ask before taking close-up photos of residents, and don’t block worshippers, performers, or the procession for a shot.</p></div>
+				</article>
+				<article class="etiquette-card">
+					<span class="etiquette-number">04</span>
+					<div><h3>leave the town clean</h3><p>Use waste bins, carry out what you bring, and help keep streets and gathering places welcoming after the celebration.</p></div>
+				</article>
+			</div>
+		</section>
+
 		<template data-history-template="pahiyas">
 			<p class="dialog-kicker">04 / lucban · harvest thanksgiving</p>
 			<h2 id="landmark-dialog-title">a town dressed in harvest</h2>
@@ -268,7 +296,7 @@ import Layout from '../layouts/Layout.astro';
 
 		<section class="plan" id="plan">
 			<div>
-				<p class="section-number">03 / visit</p>
+				<p class="section-number">04 / visit</p>
 				<h2>bring a little<br /><em>color home.</em></h2>
 			</div>
 			<div class="plan-details">
@@ -446,6 +474,13 @@ import Layout from '../layouts/Layout.astro';
 	.festival-row>a { width:48px; height:48px; justify-self:end; display:grid; place-items:center; border:1px solid var(--earth); border-radius:50%; text-decoration:none; transition:180ms ease; }
 	.festival-row>a:hover { background:var(--magenta); transform:rotate(45deg); }
 
+	.etiquette-heading > p { max-width:440px; margin:24px 0 0; color:#5f5e56; font-size:13px; line-height:1.75; }
+	.etiquette-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; border:1px solid var(--line); background:var(--line); }
+	.etiquette-card { display:grid; grid-template-columns:28px minmax(0,1fr); gap:16px; min-height:160px; padding:24px; background:var(--rice); }
+	.etiquette-number { color:var(--magenta); font-family:'DM Mono',monospace; font-size:10px; }
+	.etiquette-card h3 { margin:0 0 9px; font-family:'Playfair Display',serif; font-size:22px; font-weight:600; line-height:1.1; }
+	.etiquette-card p { max-width:390px; margin:0; color:#5f5e56; font-size:11px; line-height:1.75; }
+
 	.landmark-dialog { width:min(940px,calc(100% - 32px)); max-width:none; max-height:calc(100% - 32px); padding:0; overflow:hidden; border:1px solid rgba(243,239,228,.3); border-radius:18px; background:var(--rice); color:var(--earth); box-shadow:0 30px 100px rgba(0,0,0,.4); }
 	.landmark-dialog::backdrop { background:rgba(18,18,16,.78); backdrop-filter:blur(8px); }
 	.dialog-panel { position:relative; display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); max-height:calc(100vh - 34px); }
@@ -531,6 +566,8 @@ import Layout from '../layouts/Layout.astro';
 		.festival-name h3 { font-size:46px; }
 		.festival-note { margin:0; }
 		.festival-row>a { align-self:center; }
+		.etiquette-grid { grid-template-columns:1fr; }
+		.etiquette-card { min-height:0; padding:20px; }
 		.plan { grid-template-columns:1fr; padding:72px 24px; }
 		.dialog-panel { grid-template-columns:1fr; grid-template-rows:210px minmax(0,1fr); max-height:calc(100vh - 26px); }
 		.dialog-image,.dialog-image img { min-height:0; }
