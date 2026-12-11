@@ -1,0 +1,96 @@
+<button
+	class="theme-toggle"
+	type="button"
+	data-theme-toggle
+	aria-label="Switch to dark mode"
+	aria-pressed="false"
+	title="Switch to dark mode"
+>
+	<svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+		<path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.4 8.4 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+	</svg>
+	<svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+		<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
+		<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+	</svg>
+</button>
+
+<script>
+	const root = document.documentElement;
+	const toggles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]'));
+
+	const applyTheme = (theme: 'light' | 'dark') => {
+		const isDark = theme === 'dark';
+		root.dataset.theme = theme;
+
+		toggles.forEach((toggle) => {
+			const label = `Switch to ${isDark ? 'light' : 'dark'} mode`;
+			toggle.setAttribute('aria-label', label);
+			toggle.setAttribute('aria-pressed', String(isDark));
+			toggle.title = label;
+		});
+
+		document.querySelector<HTMLMetaElement>('#theme-color-meta')?.setAttribute(
+			'content',
+			isDark ? '#181a17' : '#f3efe4',
+		);
+	};
+
+	applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+
+	toggles.forEach((toggle) => {
+		toggle.addEventListener('click', () => {
+			const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+			applyTheme(theme);
+
+			try {
+				window.localStorage.setItem('lucban-guide-theme', theme);
+			} catch (error) {
+				console.error('Unable to save the theme preference.', error);
+			}
+		});
+	});
+</script>
+
+<style>
+	.theme-toggle {
+		width: 40px;
+		height: 40px;
+		display: inline-grid;
+		flex: 0 0 auto;
+		place-items: center;
+		border: 1px solid var(--line);
+		border-radius: 50%;
+		background: transparent;
+		color: var(--earth);
+		cursor: pointer;
+		transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+	}
+
+	.theme-toggle:hover,
+	.theme-toggle:focus-visible {
+		border-color: var(--earth);
+		background: var(--earth);
+		color: var(--rice);
+	}
+
+	.theme-toggle:focus-visible {
+		outline: 2px solid var(--magenta);
+		outline-offset: 3px;
+	}
+
+	.theme-toggle svg { width: 18px; height: 18px; }
+	.icon-sun { display: none; }
+	:global(html[data-theme='dark']) .icon-moon { display: none; }
+	:global(html[data-theme='dark']) .icon-sun { display: block; }
+
+	@media (max-width: 640px) {
+		.theme-toggle { width: 34px; height: 34px; }
+		.theme-toggle svg { width: 16px; height: 16px; }
+	}
+
+	@media (max-width: 440px) {
+		.theme-toggle { width: 30px; height: 30px; }
+		.theme-toggle svg { width: 14px; height: 14px; }
+	}
+</style>

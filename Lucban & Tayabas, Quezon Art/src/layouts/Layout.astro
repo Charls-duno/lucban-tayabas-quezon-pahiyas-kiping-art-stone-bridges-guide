@@ -18,9 +18,22 @@ const {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="theme-color" content="#f3efe4" />
+		<meta id="theme-color-meta" name="theme-color" content="#f3efe4" />
 		<meta name="description" content={description} />
 		<title>{title}</title>
+		<script is:inline>
+			const themePreferenceKey = 'lucban-guide-theme';
+			let initialTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+			try {
+				const savedTheme = window.localStorage.getItem(themePreferenceKey);
+				if (savedTheme === 'light' || savedTheme === 'dark') initialTheme = savedTheme;
+			} catch (error) {
+				console.error('Unable to read the saved theme preference.', error);
+			}
+
+			document.documentElement.dataset.theme = initialTheme;
+		</script>
 	</head>
 	<body>
 		<slot />
@@ -31,11 +44,37 @@ const {
 	@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
 
 	:root {
+		color-scheme: light;
 		--rice: #f3efe4;
 		--earth: #20201d;
 		--magenta: #d83a8a;
 		--lime: #b7c92b;
 		--line: rgba(32, 32, 29, 0.14);
+		--surface: #fffdf6;
+		--surface-raised: #e9e4d7;
+		--muted: #5f5e56;
+		--muted-soft: #77766f;
+		--inverse-muted: rgba(243, 239, 228, 0.76);
+		--control-line: rgba(32, 32, 29, 0.22);
+		--on-photo: #f3efe4;
+		--ink-on-accent: #20201d;
+	}
+
+	:root[data-theme='dark'] {
+		color-scheme: dark;
+		--rice: #181a17;
+		--earth: #f2eee3;
+		--magenta: #ff78b7;
+		--lime: #d2e56b;
+		--line: rgba(242, 238, 227, 0.16);
+		--surface: #232521;
+		--surface-raised: #2d302a;
+		--muted: #c0beb5;
+		--muted-soft: #aaa99f;
+		--inverse-muted: rgba(32, 32, 29, 0.76);
+		--control-line: rgba(242, 238, 227, 0.24);
+		--on-photo: #f3efe4;
+		--ink-on-accent: #20201d;
 	}
 
 	:global(*) {

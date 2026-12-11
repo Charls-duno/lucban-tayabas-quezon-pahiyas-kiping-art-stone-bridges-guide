@@ -1,0 +1,131 @@
+---
+const recipient = 'lucban@gmail.com';
+---
+
+<form
+	class="contact-form"
+	id="visitor-feedback-form"
+	action={`mailto:${recipient}`}
+	method="post"
+	enctype="text/plain"
+	data-recipient={recipient}
+>
+	<div class="form-intro">
+		<p class="form-kicker">send a note to the guide</p>
+		<h3>questions, tips<br /><em>or corrections.</em></h3>
+		<p>For official city tourism inquiries, please use the municipal contacts listed above. This form prepares a message to the guide inbox.</p>
+	</div>
+
+	<div class="form-fields">
+		<div class="field-row">
+			<label>
+				<span>your name <b aria-hidden="true">*</b></span>
+				<input name="name" type="text" autocomplete="name" required />
+			</label>
+			<label>
+				<span>email address <b aria-hidden="true">*</b></span>
+				<input name="email" type="email" autocomplete="email" required />
+			</label>
+		</div>
+
+		<div class="field-row">
+			<label>
+				<span>town or area</span>
+				<select name="area">
+					<option value="Lucban">Lucban</option>
+					<option value="Tayabas">Tayabas</option>
+					<option value="Both towns">Both towns</option>
+				</select>
+			</label>
+			<label>
+				<span>message topic</span>
+				<select name="topic">
+					<option value="Trip-planning question">Trip-planning question</option>
+					<option value="Visitor feedback">Visitor feedback</option>
+					<option value="Suggested correction">Suggested correction</option>
+					<option value="Other">Other</option>
+				</select>
+			</label>
+		</div>
+
+		<label>
+			<span>your message <b aria-hidden="true">*</b></span>
+			<textarea name="message" rows="5" required></textarea>
+		</label>
+
+		<div class="form-submit-row">
+			<p class="form-note">Your email app will open with the message ready to review. Nothing is sent or stored by this site until you choose to send it.</p>
+			<button type="submit">prepare email <span aria-hidden="true">↗</span></button>
+		</div>
+	</div>
+</form>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('#visitor-feedback-form');
+
+	form?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		if (!form.reportValidity()) return;
+
+		const recipient = form.dataset.recipient;
+		if (!recipient) {
+			throw new Error('The visitor feedback email recipient is missing.');
+		}
+
+		const formData = new FormData(form);
+		const subject = `${String(formData.get('topic'))} — Lucban & Tayabas guide`;
+		const body = [
+			`Name: ${String(formData.get('name'))}`,
+			`Email: ${String(formData.get('email'))}`,
+			`Town or area: ${String(formData.get('area'))}`,
+			'',
+			String(formData.get('message')),
+		].join('\n');
+
+		window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+	});
+</script>
+
+<style>
+	.contact-form {
+		display: grid;
+		grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+		gap: 58px;
+		padding: 42px;
+		background: var(--surface);
+		border: 1px solid var(--line);
+	}
+
+	.form-intro { max-width: 320px; }
+	.form-kicker { margin: 0 0 22px; color: var(--muted); font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+	.form-intro h3 { margin: 0 0 22px; font-family: 'Playfair Display', serif; font-size: clamp(36px, 4vw, 52px); font-weight: 600; letter-spacing: -.05em; line-height: .96; }
+	.form-intro h3 em { color: var(--magenta); }
+	.form-intro > p:last-child { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+	.form-fields { display: grid; gap: 20px; }
+	.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+	label { display: grid; gap: 8px; color: var(--earth); font-size: 10px; font-weight: 700; }
+	label > span { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .05em; text-transform: uppercase; }
+	label b { color: var(--magenta); }
+	input, select, textarea { width: 100%; min-width: 0; border: 1px solid var(--control-line); border-radius: 2px; padding: 12px; background: var(--surface); color: var(--earth); font: inherit; font-size: 12px; }
+	input, select { min-height: 44px; }
+	textarea { resize: vertical; line-height: 1.6; }
+	input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+	.form-submit-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+	.form-note { max-width: 370px; margin: 0; color: var(--muted); font-size: 9px; line-height: 1.7; }
+	button { flex: 0 0 auto; border: 0; border-radius: 999px; padding: 13px 16px; background: var(--earth); color: var(--rice); font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; }
+	button span { margin-left: 16px; color: var(--lime); }
+	button:hover, button:focus-visible { background: var(--magenta); }
+
+	@media (max-width: 760px) {
+		.contact-form { grid-template-columns: 1fr; gap: 30px; padding: 26px; }
+		.form-intro { max-width: none; }
+		.form-intro h3 br { display: none; }
+	}
+
+	@media (max-width: 520px) {
+		.contact-form { padding: 20px; }
+		.field-row { grid-template-columns: 1fr; gap: 18px; }
+		.form-submit-row { align-items: stretch; flex-direction: column; }
+		button { align-self: flex-start; }
+	}
+</style>
